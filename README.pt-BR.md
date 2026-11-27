@@ -1,6 +1,6 @@
 # Aseul
 
-**Ferramenta gratuita para Windows que mostra num relance, na barra de tarefas, quanto você já usou do Claude e do Codex.**
+**Ferramenta gratuita para Windows que mostra num relance, na barra de tarefas, quanto você já usou do Claude, do Codex e do Gemini.**
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · Português (Brasil) · [Français](README.fr.md)
 
@@ -14,7 +14,7 @@
 
 ## Visão geral
 
-O Claude e o Codex têm um limite de 5 horas e um limite semanal. Você provavelmente já esbarrou em um deles no meio do trabalho, ou abriu uma página de uso só para ver quanto ainda restava.
+O Claude e o Codex têm um limite de 5 horas e um limite semanal, e o Gemini tem um limite semanal. Você provavelmente já esbarrou em um deles no meio do trabalho, ou abriu uma página de uso só para ver quanto ainda restava.
 
 O Aseul coloca um **pequeno medidor circular** na barra de tarefas, ao lado do relógio. Um círculo por serviço: o anel externo é o uso semanal e o interno, o uso de 5 horas. Cada anel se preenche no sentido horário a partir das 12 horas conforme você usa, e vai do verde ao vermelho à medida que se aproxima do limite. Uma olhada basta para saber se está no limite.
 
@@ -22,11 +22,12 @@ Clique no medidor para abrir a janela de status com o uso exato, o tempo até o 
 
 ## Principais recursos
 
-- **Medidor circular na barra de tarefas** — um anel duplo por serviço (externo = semanal, interno = 5 horas). O círculo da esquerda é o Claude e o da direita, o Codex.
+- **Medidor circular na barra de tarefas** — um anel duplo por serviço (externo = semanal, interno = 5 horas). Da esquerda para a direita: Claude, Codex, Gemini.
 - **Cinco faixas de cor** — cada anel é dividido em cinco faixas de 20 %: verde, verde-limão, amarelo, laranja e vermelho. As faixas vazias aparecem esmaecidas, então você sempre vê qual cor vem a seguir.
-- **Atualização automática** — verifica o uso do Claude e do Codex regularmente para mantê-lo em dia.
+- **Gemini também** — entre no Antigravity e o uso do Gemini aparece como um terceiro círculo. Em contas sem limite de 5 horas, só o anel semanal é desenhado.
+- **Atualização automática** — verifica o uso do Claude, do Codex e do Gemini regularmente para mantê-lo em dia.
 - **Números ao passar o mouse** — passe o mouse sobre o medidor para ver uma linha por serviço, como `Claude : 5% / 50%` (5 horas / semanal).
-- **Janela de status** — barras de uso de 5 horas e semanal por serviço, com o tempo restante até cada reinício.
+- **Janela de status** — barras de uso de 5 horas e semanal por serviço, com o tempo restante até cada reinício. Ela reabre onde você a deixou.
 - **Histórico de 7 dias** — uma barra por dia mostrando o uso semanal e quanto foi usado naquele dia.
 - **Acompanha o tema da barra de tarefas** — numa barra de tarefas clara o medidor fica sobre um painel de LED preto; numa escura aparecem só os anéis. A troca de tema vale na hora.
 - **Só os serviços que você usa** — os círculos são desenhados apenas para os serviços conectados. Se você usa só o Codex, vê só o círculo do Codex.
@@ -46,7 +47,7 @@ O instalador abre o Aseul assim que termina e liga Iniciar com o Windows. Na ver
 
 ### Primeiros passos
 
-1. Verifique se você está conectado ao **Claude Code** ou ao **Codex**. O Aseul lê o seu uso por meio desse login (veja "Requisitos" abaixo).
+1. Verifique se você está conectado a pelo menos um entre **Claude Code**, **Codex** e **Antigravity** (Gemini). O Aseul lê o seu uso por meio desse login (veja "Requisitos" abaixo).
 2. Execute o Aseul. Em instantes aparece um **medidor circular** na barra de tarefas, logo à esquerda da área de notificação.
 3. Olhe o medidor. O anel externo é o uso semanal e o interno, o de 5 horas. Quanto mais cheio e mais perto do vermelho, menos resta.
 4. Para ver os números exatos, **passe o mouse** sobre o medidor ou **clique** nele para abrir a janela de status.
@@ -58,9 +59,9 @@ O instalador abre o Aseul assim que termina e liga Iniciar com o Windows. Na ver
 
 | Elemento | Significado |
 |---|---|
-| Círculo esquerdo / direito | Claude / Codex (só serviços conectados) |
+| Círculos (da esquerda para a direita) | Claude · Codex · Gemini (só serviços conectados) |
 | Anel externo | Uso semanal |
-| Anel interno | Uso de 5 horas |
+| Anel interno | Uso de 5 horas (não existe em contas do Gemini sem limite de 5 horas) |
 | Cor do anel | 0–20 % verde, 20–40 % verde-limão, 40–60 % amarelo, 60–80 % laranja, 80–100 % vermelho |
 | Passar o mouse | `% de 5 horas / % semanal` por serviço |
 | Clique | Abre a janela de status |
@@ -79,7 +80,7 @@ O instalador abre o Aseul assim que termina e liga Iniciar com o Windows. Na ver
 
 | Elemento | Significado |
 |---|---|
-| Nome do serviço | Claude, Codex |
+| Nome do serviço | Claude, Codex, Gemini |
 | Barras **5 h** · **Semanal** | Uso — nas mesmas cores do medidor, mais fortes conforme enchem |
 | % | Uso atual |
 | **Reinicia em …** | Tempo até esse limite voltar a 0 |
@@ -94,9 +95,12 @@ Passe o mouse sobre o medidor para ver na hora o uso de 5 horas / semanal, como 
 Clique no medidor para abrir a janela de status. À direita das barras 5 h e Semanal aparece o tempo restante, como **Reinicia em 2 d 21 h**.
 
 **Ver em quais dias desta semana você mais usou**
-Na janela de status, passe o mouse sobre um serviço (Claude ou Codex) para mostrar o gráfico dos últimos 7 dias. Há uma barra por dia, com hoje na extrema direita. A altura da barra é o uso semanal daquele dia; a parte superior mais forte é quanto subiu naquele dia. Passe o mouse sobre uma barra para ver a data, o uso semanal e o aumento do dia, como `10/15(qui) · 56% (+12%)`.
+Na janela de status, passe o mouse sobre um serviço (Claude, Codex ou Gemini) para mostrar o gráfico dos últimos 7 dias. Há uma barra por dia, com hoje na extrema direita. A altura da barra é o uso semanal daquele dia; a parte superior mais forte é quanto subiu naquele dia. Passe o mouse sobre uma barra para ver a data, o uso semanal e o aumento do dia, como `10/15(qui) · 56% (+12%)`.
 
-**Usar só o Claude ou só o Codex**
+**Ver também o uso do Gemini**
+Basta entrar no Antigravity com sua conta Google. Na próxima verificação, um círculo do Gemini é adicionado ao medidor e uma seção do Gemini à janela de status. Se a sua conta não tiver limite de 5 horas, só o anel externo (semanal) é desenhado, a dica de ferramenta mostra `-` no lugar das 5 horas, como `Gemini : - / 5%`, e a janela de status mostra só a barra **Semanal**.
+
+**Usar só um serviço**
 Não há nada para configurar. Só os serviços conectados ganham um círculo no medidor e uma seção na janela de status.
 
 **Usar uma barra de tarefas clara**
@@ -108,14 +112,14 @@ Quando a altura da barra de tarefas muda, por exemplo com botões pequenos ou um
 **Mostrar o medidor sempre que o PC liga**
 Botão direito no medidor → marque **Iniciar com o Windows**. O instalador já deixa ligado. Clique de novo para desligar.
 
-**Depois de entrar de novo no Claude Code ou no Codex**
+**Depois de entrar de novo no Claude Code, no Codex ou no Antigravity**
 Não há nada a fazer no Aseul. A próxima verificação pega os novos valores e o medidor continua. Até lá, a janela de status mostra esmaecidos os últimos valores recebidos.
 
 **Executar o Aseul antes de fazer login**
-Se você não estiver conectado nem ao Claude Code nem ao Codex, o Aseul mostra "Nenhuma IA conectada." e fecha. Entre em qualquer um dos dois e execute-o de novo.
+Se você não estiver conectado a nenhum entre Claude Code, Codex e Antigravity, o Aseul mostra "Nenhuma IA conectada." e fecha. Entre em um deles e execute-o de novo.
 
 **Encontrar de novo a janela de status**
-A janela de status não cria um botão próprio na barra de tarefas. Clicar no medidor a abre no centro do monitor onde ele está, ou a traz para a frente se já estiver aberta. Executar o Aseul uma segunda vez também abre a janela de status, em vez de iniciar outra cópia.
+A janela de status não cria um botão próprio na barra de tarefas. Clicar no medidor a abre no centro do monitor onde ele está na primeira vez e, depois, onde você a deixou por último, ou a traz para a frente se já estiver aberta. Executar o Aseul uma segunda vez também abre a janela de status, em vez de iniciar outra cópia.
 
 **Fechar o Aseul por completo**
 Botão direito no medidor → **Sair** → **Sim**. Fechar só a janela de status não encerra o programa; o medidor continua.
@@ -127,18 +131,19 @@ Não há janela de configuração. A única opção é **Iniciar com o Windows**
 | Item | Segue |
 |---|---|
 | Iniciar com o Windows | Ligado no instalador, desligado no portátil — muda pelo menu do botão direito |
-| Serviços exibidos | Serviços conectados (Claude, Codex) |
+| Serviços exibidos | Serviços conectados (Claude, Codex, Gemini) |
 | Aparência do medidor | Tema claro / escuro da barra de tarefas |
 | Tamanho do medidor | Tamanho do ícone da bandeja (escala da barra de tarefas) |
-| Janela de status | Sempre escura |
+| Janela de status | Sempre escura; abre onde você a deixou por último |
 | Idioma da interface | Formato regional do Windows (22 idiomas; caso contrário, inglês) |
 
 ## Requisitos
 
 - Windows 10 · Windows 11 (64 bits)
-- É preciso estar conectado ao **Claude Code** ou ao **Codex**.
+- É preciso estar conectado a pelo menos um entre **Claude Code**, **Codex** e **Antigravity**.
   - Claude: conectado ao Claude Code com uma conta Claude
   - Codex: conectado ao Codex com uma conta ChatGPT (o login por chave de API não tem dados de uso, por isso não aparece)
+  - Gemini: Antigravity instalado e conectado com uma conta Google
 - É preciso conexão com a internet para obter o uso.
 - Nenhum runtime extra é necessário. O instalador usa permissões de administrador só durante a instalação.
 

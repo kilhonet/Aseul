@@ -1,6 +1,6 @@
 # Aseul
 
-**Un outil gratuit pour Windows qui affiche d'un coup d'œil, dans la barre des tâches, votre consommation de Claude et de Codex.**
+**Un outil gratuit pour Windows qui affiche d'un coup d'œil, dans la barre des tâches, votre consommation de Claude, de Codex et de Gemini.**
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · Français
 
@@ -14,7 +14,7 @@
 
 ## Présentation
 
-Claude et Codex ont une limite sur 5 heures et une limite hebdomadaire. Il vous est sûrement déjà arrivé d'en atteindre une en plein travail, ou d'ouvrir une page d'utilisation juste pour voir ce qu'il vous restait.
+Claude et Codex ont une limite sur 5 heures et une limite hebdomadaire, Gemini une limite hebdomadaire. Il vous est sûrement déjà arrivé d'en atteindre une en plein travail, ou d'ouvrir une page d'utilisation juste pour voir ce qu'il vous restait.
 
 Aseul place une **petite jauge circulaire** dans la barre des tâches, à côté de l'horloge. Un cercle par service : l'anneau extérieur indique l'utilisation hebdomadaire, l'anneau intérieur l'utilisation sur 5 heures. Chaque anneau se remplit dans le sens des aiguilles d'une montre à partir de midi au fil de l'utilisation, et passe du vert au rouge à mesure que la limite approche. Un coup d'œil suffit pour savoir si vous êtes juste.
 
@@ -22,11 +22,12 @@ Cliquez sur la jauge pour ouvrir la fenêtre d'état : utilisation exacte, temps
 
 ## Fonctionnalités
 
-- **Jauge circulaire dans la barre des tâches** — un double anneau par service (extérieur = semaine, intérieur = 5 heures). Le cercle de gauche est Claude, celui de droite Codex.
+- **Jauge circulaire dans la barre des tâches** — un double anneau par service (extérieur = semaine, intérieur = 5 heures). De gauche à droite : Claude, Codex, Gemini.
 - **Cinq paliers de couleur** — chaque anneau est découpé en cinq segments de 20 % : vert, vert-jaune, jaune, orange, rouge. Les segments vides restent visibles en teinte pâle, pour toujours voir la couleur suivante.
-- **Mise à jour automatique** — vérifie régulièrement l'utilisation de Claude et de Codex pour rester à jour.
+- **Gemini aussi** — connectez-vous à Antigravity et l'utilisation de Gemini apparaît dans un troisième cercle. Pour les comptes sans limite sur 5 heures, seul l'anneau hebdomadaire est dessiné.
+- **Mise à jour automatique** — vérifie régulièrement l'utilisation de Claude, de Codex et de Gemini pour rester à jour.
 - **Les chiffres au survol** — survolez la jauge pour voir une ligne par service, par exemple `Claude : 5% / 50%` (5 heures / semaine).
-- **Fenêtre d'état** — barres d'utilisation sur 5 heures et hebdomadaire par service, avec le temps restant avant chaque réinitialisation.
+- **Fenêtre d'état** — barres d'utilisation sur 5 heures et hebdomadaire par service, avec le temps restant avant chaque réinitialisation. Elle se rouvre là où vous l'avez laissée.
 - **Historique sur 7 jours** — une barre par jour indiquant l'utilisation hebdomadaire et la part consommée ce jour-là.
 - **Suit le thème de la barre des tâches** — sur une barre des tâches claire, la jauge repose sur un panneau LED noir ; sur une barre sombre, seuls les anneaux s'affichent. Le changement de thème s'applique immédiatement.
 - **Uniquement les services utilisés** — seuls les services connectés ont un cercle. Si vous n'utilisez que Codex, vous ne voyez que le cercle de Codex.
@@ -46,7 +47,7 @@ Le programme d'installation lance Aseul dès la fin de l'installation et active 
 
 ### Premiers pas
 
-1. Vérifiez que vous êtes connecté à **Claude Code** ou à **Codex**. Aseul lit votre utilisation grâce à cette connexion (voir « Configuration requise » ci-dessous).
+1. Vérifiez que vous êtes connecté à au moins l'un de **Claude Code**, **Codex** ou **Antigravity** (Gemini). Aseul lit votre utilisation grâce à cette connexion (voir « Configuration requise » ci-dessous).
 2. Lancez Aseul. Au bout d'un instant, une **jauge circulaire** apparaît dans la barre des tâches, juste à gauche de la zone de notification.
 3. Regardez la jauge. L'anneau extérieur indique l'utilisation hebdomadaire, l'anneau intérieur celle sur 5 heures. Plus l'anneau est plein et proche du rouge, moins il vous en reste.
 4. Pour les chiffres exacts, **survolez** la jauge ou **cliquez** dessus pour ouvrir la fenêtre d'état.
@@ -58,9 +59,9 @@ Le programme d'installation lance Aseul dès la fin de l'installation et active 
 
 | Élément | Signification |
 |---|---|
-| Cercle de gauche / de droite | Claude / Codex (services connectés uniquement) |
+| Cercles (de gauche à droite) | Claude · Codex · Gemini (services connectés uniquement) |
 | Anneau extérieur | Utilisation hebdomadaire |
-| Anneau intérieur | Utilisation sur 5 heures |
+| Anneau intérieur | Utilisation sur 5 heures (absent pour les comptes Gemini sans limite sur 5 heures) |
 | Couleur de l'anneau | 0–20 % vert, 20–40 % vert-jaune, 40–60 % jaune, 60–80 % orange, 80–100 % rouge |
 | Survol | `% sur 5 heures / % hebdomadaire` par service |
 | Clic | Ouvre la fenêtre d'état |
@@ -79,7 +80,7 @@ Le programme d'installation lance Aseul dès la fin de l'installation et active 
 
 | Élément | Signification |
 |---|---|
-| Nom du service | Claude, Codex |
+| Nom du service | Claude, Codex, Gemini |
 | Barres **5 h** · **Semaine** | Utilisation — mêmes couleurs que la jauge, plus soutenues à mesure qu'elles se remplissent |
 | % | Utilisation actuelle |
 | **Réinit. dans …** | Temps restant avant que cette limite revienne à 0 |
@@ -94,9 +95,12 @@ Survolez la jauge pour voir aussitôt l'utilisation sur 5 heures / hebdomadaire,
 Cliquez sur la jauge pour ouvrir la fenêtre d'état. À droite des barres 5 h et Semaine s'affiche le temps restant, par exemple **Réinit. dans 2 j 21 h**.
 
 **Voir les jours où vous avez le plus consommé cette semaine**
-Dans la fenêtre d'état, survolez un service (Claude ou Codex) pour afficher le graphique des 7 derniers jours. Il y a une barre par jour, aujourd'hui tout à droite. La hauteur de la barre correspond à l'utilisation hebdomadaire de ce jour ; la partie supérieure plus foncée, à la hausse de ce jour-là. Survolez une barre pour voir la date, l'utilisation hebdomadaire et la hausse du jour, par exemple `10/15(jeu.) · 56% (+12%)`.
+Dans la fenêtre d'état, survolez un service (Claude, Codex ou Gemini) pour afficher le graphique des 7 derniers jours. Il y a une barre par jour, aujourd'hui tout à droite. La hauteur de la barre correspond à l'utilisation hebdomadaire de ce jour ; la partie supérieure plus foncée, à la hausse de ce jour-là. Survolez une barre pour voir la date, l'utilisation hebdomadaire et la hausse du jour, par exemple `10/15(jeu.) · 56% (+12%)`.
 
-**N'utiliser que Claude ou que Codex**
+**Voir aussi l'utilisation de Gemini**
+Il suffit de vous connecter à Antigravity avec votre compte Google. À la vérification suivante, un cercle Gemini s'ajoute à la jauge et une section Gemini à la fenêtre d'état. Si votre compte n'a pas de limite sur 5 heures, seul l'anneau extérieur (hebdomadaire) est dessiné, l'info-bulle affiche `-` à la place des 5 heures, par exemple `Gemini : - / 5%`, et la fenêtre d'état n'affiche que la barre **Semaine**.
+
+**N'utiliser qu'un seul service**
 Rien à régler. Seuls les services connectés ont un cercle sur la jauge et une section dans la fenêtre d'état.
 
 **Utiliser une barre des tâches claire**
@@ -108,14 +112,14 @@ Quand la hauteur de la barre des tâches change, par exemple avec de petits bout
 **Afficher la jauge à chaque démarrage du PC**
 Clic droit sur la jauge → cochez **Lancer au démarrage**. Le programme d'installation l'a déjà activé. Cliquez à nouveau pour le désactiver.
 
-**Après une nouvelle connexion à Claude Code ou à Codex**
+**Après une nouvelle connexion à Claude Code, à Codex ou à Antigravity**
 Rien à faire dans Aseul. La vérification suivante récupère les nouvelles valeurs et la jauge reprend. En attendant, la fenêtre d'état affiche en grisé les dernières valeurs reçues.
 
 **Lancer Aseul avant de vous connecter**
-Si vous n'êtes connecté ni à Claude Code ni à Codex, Aseul affiche « Aucune IA connectée. » puis se ferme. Connectez-vous à l'un des deux et relancez-le.
+Si vous n'êtes connecté à aucun de Claude Code, Codex et Antigravity, Aseul affiche « Aucune IA connectée. » puis se ferme. Connectez-vous à l'un d'eux et relancez-le.
 
 **Retrouver la fenêtre d'état**
-La fenêtre d'état n'ajoute pas de bouton dans la barre des tâches. Un clic sur la jauge l'ouvre au centre de l'écran où se trouve la jauge, ou la ramène au premier plan si elle est déjà ouverte. Lancer Aseul une seconde fois ouvre aussi la fenêtre d'état au lieu de démarrer une autre copie.
+La fenêtre d'état n'ajoute pas de bouton dans la barre des tâches. Un clic sur la jauge l'ouvre la première fois au centre de l'écran où se trouve la jauge, puis là où vous l'avez laissée, ou la ramène au premier plan si elle est déjà ouverte. Lancer Aseul une seconde fois ouvre aussi la fenêtre d'état au lieu de démarrer une autre copie.
 
 **Quitter complètement Aseul**
 Clic droit sur la jauge → **Quitter** → **Oui**. Fermer seulement la fenêtre d'état ne quitte pas le programme ; la jauge reste.
@@ -127,18 +131,19 @@ Il n'y a pas de fenêtre de réglages. La seule option est **Lancer au démarrag
 | Élément | Suit |
 |---|---|
 | Lancer au démarrage | Activé avec le programme d'installation, désactivé en portable — se change dans le menu du clic droit |
-| Services affichés | Services connectés (Claude, Codex) |
+| Services affichés | Services connectés (Claude, Codex, Gemini) |
 | Aspect de la jauge | Thème clair / sombre de la barre des tâches |
 | Taille de la jauge | Taille d'une icône de la zone de notification (mise à l'échelle de la barre des tâches) |
-| Fenêtre d'état | Toujours sombre |
+| Fenêtre d'état | Toujours sombre, s'ouvre là où vous l'avez laissée |
 | Langue de l'interface | Format régional de Windows (22 langues, sinon anglais) |
 
 ## Configuration requise
 
 - Windows 10 · Windows 11 (64 bits)
-- Vous devez être connecté à **Claude Code** ou à **Codex**.
+- Vous devez être connecté à au moins l'un de **Claude Code**, **Codex** ou **Antigravity**.
   - Claude : connecté à Claude Code avec un compte Claude
   - Codex : connecté à Codex avec un compte ChatGPT (la connexion par clé API n'a pas de données d'utilisation, elle n'est donc pas affichée)
+  - Gemini : Antigravity installé et connecté avec un compte Google
 - Une connexion Internet est nécessaire pour récupérer l'utilisation.
 - Aucun runtime supplémentaire n'est nécessaire. Le programme d'installation n'utilise les droits d'administrateur que pendant l'installation.
 
