@@ -22,15 +22,16 @@ Click the gauge to open the status window with exact usage, the time left until 
 
 ## Features
 
-- **Circular gauge on the taskbar** — a double ring per service (outer = weekly, inner = 5-hour). From left to right: Claude, Codex, Gemini.
+- **Circular gauge on the taskbar** — a double ring per service (outer = weekly, inner = 5-hour). From left to right they start as Claude, Codex, Gemini, and you can change the order.
 - **Five colour stages** — each ring is split into five 20 % segments: green, yellow-green, yellow, orange, red. Empty segments are shown faintly, so you always see which colour comes next.
+- **Sign in directly** — for Claude and Codex (ChatGPT), press **+** in the status window and sign in through your browser. Usage shows up even without Claude Code or Codex installed, and if you are already signed in to them, Aseul simply reads that.
 - **Gemini too** — sign in to Antigravity and Gemini usage appears as a third circle. For accounts without a 5-hour limit, only the weekly ring is drawn.
 - **Automatic refresh** — checks Claude, Codex and Gemini usage regularly to keep it up to date.
 - **Numbers on hover** — hover over the gauge to see one line per service, such as `Claude : 5% / 50%` (5-hour / weekly).
 - **Status window** — 5-hour and weekly usage bars per service, with the time left until each reset. It reopens where you last left it.
 - **7-day history** — one bar per day showing weekly usage and how much was used that day.
 - **Matches the taskbar theme** — on a light taskbar the gauge sits on a black LED panel; on a dark taskbar only the rings are shown. Switching themes takes effect immediately.
-- **Only the services you use** — circles are drawn only for signed-in services. If you use only Codex, you see only the Codex circle.
+- **Only the services you use** — circles are drawn only for signed-in services. If you use only Codex, you see only the Codex circle. You can also remove a service you don't want to see, or drag services into a different order.
 - **Run at startup** — turn it on or off from the right-click menu. The installer turns it on.
 - **22 languages** — follows the Windows regional format.
 
@@ -47,8 +48,8 @@ The installer starts Aseul as soon as it finishes and turns on Run at startup. F
 
 ### Getting started
 
-1. Make sure you are signed in to at least one of **Claude Code**, **Codex** or **Antigravity** (Gemini). Aseul reads your usage through that sign-in (see "Requirements" below).
-2. Run Aseul. After a moment a **circular gauge** appears on the taskbar, just left of the notification area.
+1. Run Aseul. After a moment a **circular gauge** appears on the taskbar, just left of the notification area.
+2. If you are already signed in to **Claude Code**, **Codex** or **Antigravity** (Gemini), your usage shows right away. If not, the status window opens: press **+** in its title bar, choose **Sign in to Claude** or **Sign in to Codex**, and finish in your browser.
 3. Look at the gauge. The outer ring is weekly usage, the inner ring is 5-hour usage. The fuller the ring and the closer to red, the less you have left.
 4. For exact numbers, **hover** over the gauge, or **click** it to open the status window.
 5. Close the status window with its close button or **Esc**. The gauge stays and keeps updating.
@@ -59,7 +60,7 @@ The installer starts Aseul as soon as it finishes and turns on Run at startup. F
 
 | Element | Meaning |
 |---|---|
-| Circles (left to right) | Claude · Codex · Gemini (signed-in services only) |
+| Circles (left to right) | Claude · Codex · Gemini (signed-in services only; change the order in the status window). One empty circle when there is nothing to show |
 | Outer ring | Weekly usage |
 | Inner ring | 5-hour usage (none for Gemini accounts without a 5-hour limit) |
 | Ring colour | 0–20 % green, 20–40 % yellow-green, 40–60 % yellow, 60–80 % orange, 80–100 % red |
@@ -80,7 +81,9 @@ The installer starts Aseul as soon as it finishes and turns on Run at startup. F
 
 | Element | Meaning |
 |---|---|
-| Service name | Claude, Codex, Gemini |
+| **+** (title bar) | Sign in to Claude or Codex, or bring back a removed service |
+| Service name | Claude, Codex, Gemini, followed by the email of the signed-in account |
+| **⠿** · **×** | Appear on the left when you hover over a service. Drag ⠿ to change the order; × removes the service |
 | **5h** · **Weekly** bars | Usage — same colours as the gauge, darker as it fills |
 | % | Current usage |
 | **Resets in …** | Time left until that limit goes back to 0 |
@@ -100,8 +103,20 @@ In the status window, hover over a service (Claude, Codex or Gemini) to show the
 **Seeing Gemini usage as well**
 Just sign in to Antigravity with your Google account. At the next check a Gemini circle is added to the gauge and a Gemini section to the status window. If your account has no 5-hour limit, only the outer (weekly) ring is drawn, the tooltip shows `-` in the 5-hour spot, such as `Gemini : - / 5%`, and the status window shows only the Weekly bar.
 
+**Using only the Claude app or website, or ChatGPT**
+You don't need to install Claude Code or Codex. Click the gauge to open the status window, press **+** in the title bar and choose **Sign in to Claude** or **Sign in to Codex**; your browser opens. Once you have signed in, your usage appears.
+
 **Using just one service**
 Nothing to set up. Only signed-in services get a circle on the gauge and a section in the status window.
+
+**Removing a service you don't want to see**
+Hover over the service in the status window and press **×** on the left. It also goes away from the gauge and the tooltip. Your sign-in is kept, so choosing it under **+** brings it straight back.
+
+**Putting the service you check most first**
+Hover over a service in the status window, grab **⠿** on the left and drag it up or down. The circles on the gauge and the tooltip follow the same order, and it stays that way the next time you start Aseul.
+
+**Checking which account the usage belongs to**
+The email of the signed-in account is shown next to the service name in the status window.
 
 **Using a light taskbar**
 A black LED panel sits behind the gauge so the ring colours stay clear. Switch to dark and the panel goes away, leaving just the rings. Theme changes take effect immediately.
@@ -116,7 +131,7 @@ Right-click the gauge → check **Run at startup**. The installer already turns 
 Nothing to do in Aseul. The next check picks up the new values and the gauge carries on. Until then the status window shows the last values it received, dimmed.
 
 **Running Aseul before signing in**
-If you are signed in to none of Claude Code, Codex and Antigravity, Aseul shows "No signed-in AI found." and quits. Sign in to one of them and run it again.
+The status window opens with "No signed-in AI found. Press + to add one.", and the gauge shows one empty circle. Sign in from **+** and you are ready to go. To do it later, close the status window and click the empty circle to open it again.
 
 **Finding the status window again**
 The status window does not add its own taskbar button. Clicking the gauge opens it in the middle of the monitor the gauge is on the first time, and where you last left it after that, or brings it to the front if it is already open. Running Aseul a second time also opens the status window instead of starting another copy.
@@ -126,12 +141,12 @@ Right-click the gauge → **Quit** → **Yes**. Closing the status window alone 
 
 ## Configuration
 
-There is no settings window. The only option is **Run at startup** in the right-click menu; everything else follows the system automatically.
+There is no settings window. **Run at startup** is in the right-click menu, and the services shown and their order are changed in the status window; everything else follows the system automatically.
 
 | Item | Follows |
 |---|---|
 | Run at startup | On for the installer, off for portable — change it from the right-click menu |
-| Services shown | Signed-in services (Claude, Codex, Gemini) |
+| Services shown · order | Signed-in services (Claude, Codex, Gemini in that order) — change it in the status window |
 | Gauge look | The taskbar's light / dark theme |
 | Gauge size | Tray icon size (taskbar scaling) |
 | Status window | Always dark, opens where you last left it |
@@ -140,9 +155,9 @@ There is no settings window. The only option is **Run at startup** in the right-
 ## Requirements
 
 - Windows 10 · Windows 11 (64-bit)
-- You must be signed in to at least one of **Claude Code**, **Codex** or **Antigravity**.
-  - Claude: signed in to Claude Code with a Claude account
-  - Codex: signed in to Codex with a ChatGPT account (API key sign-in has no usage figures, so it is not shown)
+- At least one Claude, ChatGPT or Google account.
+  - Claude: sign in with your Claude account in Aseul, or be signed in to Claude Code
+  - Codex: sign in with your ChatGPT account in Aseul, or be signed in to Codex with a ChatGPT account (API key sign-in has no usage figures, so it is not shown)
   - Gemini: Antigravity installed and signed in with a Google account
 - An internet connection is needed to fetch usage.
 - No extra runtime is needed. The installer uses administrator rights only during installation.
